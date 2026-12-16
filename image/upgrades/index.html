@@ -954,6 +954,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-for-a-game-update-before-restarting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check for a game update before restarting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2027,6 +2038,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#check-for-a-game-update-before-restarting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check for a game update before restarting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2217,6 +2239,29 @@ include a compatible world/config snapshot, as described above.</p>
 package, cancel the incomplete update with Hytale's <code>/update cancel</code> while native
 update mode is disabled if necessary, then download it again. Do not delete
 <code>image-transaction</code> while recovering an interrupted install.</p>
+<h2 id="check-for-a-game-update-before-restarting">Check for a game update before restarting<a class="headerlink" href="#check-for-a-game-update-before-restarting" title="Permanent link">&para;</a></h2>
+<p>Run this against an existing container to query the configured download channel:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>hytale<span class="w"> </span>hytale-cli<span class="w"> </span>update<span class="w"> </span>check
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>hytale<span class="w"> </span>hytale-cli<span class="w"> </span>update<span class="w"> </span>check<span class="w"> </span>--json
+</code></pre></div>
+<p>The check needs an existing official downloader and saved downloader login on
+the data volume. It uses the same patchline and ARM64 emulation as startup. It
+runs the downloader's version lookup without fetching the game package,
+installing an update or restarting Java. The lookup can refresh saved OAuth
+credentials, so it takes the startup downloader's volume lock. Leave startup
+locking enabled when sharing the volume.</p>
+<p>The timeout defaults to 20 seconds and can be set with <code>--timeout</code> up to one
+minute. If the downloader attempts device authorization, its output stays
+private and the lookup times out. Renew the login through the
+<a href="../troubleshooting/#expired-downloader-login-invalid_grant">normal downloader recovery flow</a>.</p>
+<p>JSON uses schema version 1. The status is <code>up_to_date</code>, <code>different_version</code>,
+<code>installed_unknown</code> or <code>check_failed</code>. Exit 0 means the versions were compared,
+exit 1 means they could not be compared, and exit 2 indicates invalid arguments.
+A different version can belong to another channel or be older. For native
+updates, the installed version comes from the JAR because the downloader marker
+may describe a previous installation.</p>
+<p><a href="../diagnostics/">Doctor</a> reports the locally recorded version and configured
+channel without invoking the downloader.</p>
 
 
 
