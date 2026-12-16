@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine3.24@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS diagnostics-build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS diagnostics-build
 WORKDIR /src
 COPY diagnostics/ ./
 RUN go test ./...
@@ -7,11 +7,12 @@ ARG TARGETARCH
 ARG HYTALE_IMAGE_VERSION=development
 RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} go build -trimpath -ldflags "-s -w -X main.imageVersion=${HYTALE_IMAGE_VERSION}" -o /out/hytale-diagnostics .
 
-FROM eclipse-temurin:25-jre-noble@sha256:3f2223fe04b750aa5a8179e29b5c9a1ddf7665fc9bb08bfe11ad01d143bc13a5
+FROM eclipse-temurin:25-jre-noble@sha256:a98128a57de944a72bd31fbc79b898edd5a5864d3652071d5bbd2160ab7d7dce
 
 ARG TARGETARCH
 
 RUN apt-get update \
+  && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends tini ca-certificates curl unzip jq zlib1g \
   && if [ "${TARGETARCH:-$(dpkg --print-architecture)}" = arm64 ]; then \
        apt-get install -y --no-install-recommends qemu-user-static; \
