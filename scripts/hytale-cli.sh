@@ -11,6 +11,7 @@ Usage:
   hytale-cli auth status
   hytale-cli doctor [--json] [--strict] [--network] [--verify-archives]
   hytale-cli status          # same read-only checks as doctor
+  hytale-cli update check [--json] [--timeout 20s]
   hytale-cli report          # allowlisted JSON support report
 
 Examples:
@@ -29,6 +30,7 @@ is_true() {
 cmd="${1:-}"
 shift || true
 case "${cmd}" in
+  update) exec /usr/local/bin/hytale-diagnostics update "$@" ;;
   doctor|status) exec /usr/local/bin/hytale-diagnostics "$@" ;;
   report) exec /usr/local/bin/hytale-diagnostics --json "$@" ;;
 esac

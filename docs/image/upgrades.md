@@ -153,3 +153,34 @@ If validation fails, the live files stay unchanged. Inspect the log and staged
 package, cancel the incomplete update with Hytale's `/update cancel` while native
 update mode is disabled if necessary, then download it again. Do not delete
 `image-transaction` while recovering an interrupted install.
+
+## Check for a game update before restarting
+
+Run this against an existing container to query the configured download channel:
+
+```sh
+docker compose exec hytale hytale-cli update check
+docker compose exec -T hytale hytale-cli update check --json
+```
+
+The check needs an existing official downloader and saved downloader login on
+the data volume. It uses the same patchline and ARM64 emulation as startup. It
+runs the downloader's version lookup without fetching the game package,
+installing an update or restarting Java. The lookup can refresh saved OAuth
+credentials, so it takes the startup downloader's volume lock. Leave startup
+locking enabled when sharing the volume.
+
+The timeout defaults to 20 seconds and can be set with `--timeout` up to one
+minute. If the downloader attempts device authorization, its output stays
+private and the lookup times out. Renew the login through the
+[normal downloader recovery flow](troubleshooting.md#expired-downloader-login-invalid_grant).
+
+JSON uses schema version 1. The status is `up_to_date`, `different_version`,
+`installed_unknown` or `check_failed`. Exit 0 means the versions were compared,
+exit 1 means they could not be compared, and exit 2 indicates invalid arguments.
+A different version can belong to another channel or be older. For native
+updates, the installed version comes from the JAR because the downloader marker
+may describe a previous installation.
+
+[Doctor](diagnostics.md) reports the locally recorded version and configured
+channel without invoking the downloader.
