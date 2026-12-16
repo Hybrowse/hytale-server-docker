@@ -37,4 +37,4 @@ If you distribute builds, images, or hosted services based on this project, you 
 
 ## Contact
 
-If you want to use Hybrowse branding in a way not covered above, contact Hybrowse / Arens & Gerstner GbR through [GitHub Discussions](https://github.com/Hybrowse/hytale-server-docker/discussions)
+If you want to use Hybrowse branding in a way not covered above, contact Hybrowse / Arens & Gerstner GbR through [info@linefold.studio](mailto:info@linefold.studio)

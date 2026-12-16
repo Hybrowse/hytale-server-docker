@@ -40,7 +40,7 @@ Hybrowse will quote based on business model (provider vs self-operated network),
 
 ## How to request a quote
 
-- To request a quote, contact the maintainers through [GitHub Discussions](https://github.com/Hybrowse/hytale-server-docker/discussions). Keep commercial details private.
+- To request a quote, contact the maintainers through [info@linefold.studio](mailto:info@linefold.studio). Keep commercial details private.
 
 Hybrowse will request a contact email and continue contracting/invoicing over email.
 

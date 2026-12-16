@@ -40,5 +40,5 @@ Contribution rules are documented in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Contact (commercial)
 
-- To request a quote, contact the maintainers through [GitHub Discussions](https://github.com/Hybrowse/hytale-server-docker/discussions). Keep commercial details private.
+- To request a quote, contact the maintainers through [info@linefold.studio](mailto:info@linefold.studio). Keep commercial details private.
 - For contracting/invoicing, you will be asked to provide a contact email and continue via email.
