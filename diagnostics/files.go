@@ -151,6 +151,7 @@ func archive(path string, verify bool) (map[string]string, error) {
 
 func (c *collector) archives(jar, assets string, o options) int64 {
 	size := int64(0)
+	manifestVersion := ""
 	for _, item := range []struct{ id, path string }{{"files.server_jar", jar}, {"files.assets", assets}} {
 		s, e := os.Stat(item.path)
 		if e != nil || !s.Mode().IsRegular() || s.Size() == 0 {
@@ -167,6 +168,9 @@ func (c *collector) archives(jar, assets string, o options) int64 {
 			c.add(item.id, "error", "Archive could not be read or failed the requested verification.", "Keep the data volume. Restore or download matching server files after stopping the server.", nil)
 			continue
 		}
+		if item.path == jar && item.id == "files.server_jar" {
+			manifestVersion = m["Implementation-Version"]
+		}
 		details := map[string]any{"bytes": s.Size(), "verification": "zip_directory"}
 		if o.verify {
 			details["verification"] = "full_crc"
@@ -175,6 +179,15 @@ func (c *collector) archives(jar, assets string, o options) int64 {
 			details["version"] = v
 		}
 		c.add(item.id, "ok", "Archive is readable; this does not establish JAR/assets version compatibility.", "", details)
+	}
+	version, source := c.installedVersion(c.val("DATA_DIR", "/data"), manifestVersion)
+	details := map[string]any{"patchline": configuredPatchline(c.env("HYTALE_DOWNLOADER_PATCHLINE"))}
+	if version == "" {
+		c.add("updates.installed_version", "unknown", "Installed game version could not be determined.", "", details)
+	} else {
+		details["version"] = version
+		details["source"] = source
+		c.add("updates.installed_version", "info", "Game version recorded on disk. The configured download channel may differ from the installed build.", "", details)
 	}
 	return size
 }

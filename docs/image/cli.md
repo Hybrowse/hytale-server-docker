@@ -9,6 +9,7 @@ Run `hytale-cli` inside the server container with `docker compose exec hytale`. 
 | `hytale-cli auth status` | Send an auth-status request; read the result in server logs |
 | `hytale-cli send <command>` | Send a command to the live console |
 | `hytale-cli doctor` | Read-only local diagnostic checks |
+| `hytale-cli update check [--json]` | Compare the installed game version with the configured download channel. See [update checks](upgrades.md#check-for-a-game-update-before-restarting). |
 | `hytale-cli status` | Same checks as `doctor`, not live auth status |
 | `hytale-cli report` | Allowlisted JSON diagnostic report |
 
