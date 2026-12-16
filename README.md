@@ -2,7 +2,7 @@
 
 Run the official Hytale dedicated server with automatic downloads, persistent authentication, CurseForge mod management and optional Kubernetes deployment assets. Supports AMD64 and ARM64, with native Java on both.
 
-**[Documentation](https://hybrowse.github.io/hytale-server-docker/)** | [Quickstart](https://hybrowse.github.io/hytale-server-docker/image/quickstart/) | [Troubleshooting](https://hybrowse.github.io/hytale-server-docker/image/troubleshooting/) | [Releases](https://github.com/Hybrowse/hytale-server-docker/releases) | [Discord](https://hybrowse.gg/discord)
+**[Documentation](https://hybrowse.github.io/hytale-server-docker/)** | [Quickstart](https://hybrowse.github.io/hytale-server-docker/image/quickstart/) | [Troubleshooting](https://hybrowse.github.io/hytale-server-docker/image/troubleshooting/) | [Releases](https://github.com/Hybrowse/hytale-server-docker/releases)
 
 ## Start a server
 

@@ -85,7 +85,7 @@ def check():
             errors.append(f"Undocumented public setting: {key}")
     for path in (ROOT / "docs").rglob("*.md"):
         text = path.read_text()
-        if re.search(r'https?://(?:www\.)?hybrowse\.gg(?!/discord(?:[)\s#]|$))', text):
+        if re.search(r'https?://(?:www\.)?hybrowse\.gg(?=[/:?#\s)]|$)', text):
             errors.append(f"Retired website link: {path.relative_to(ROOT)}")
         if "—" in text or "–" in text:
             errors.append(f"Use plain punctuation: {path.relative_to(ROOT)}")
