@@ -30,6 +30,6 @@ These docs follow the repository's `main` branch. For changes in a specific imag
 
 Use [troubleshooting](image/troubleshooting.md) first. For support, include your image version, deployment method and an allowlisted [diagnostic report](image/diagnostics.md#sharing-a-report) when available. Review anything you share publicly and keep login credentials private.
 
-Ask in [Discord](https://hybrowse.gg/discord) or open a [GitHub issue](https://github.com/Hybrowse/hytale-server-docker/issues). For Hytale's own server behavior, refer to the [official server manual](https://support.hytale.com/hc/en-us/articles/45326769420827-Hytale-Server-Manual).
+Open a [GitHub issue](https://github.com/Hybrowse/hytale-server-docker/issues). For Hytale's own server behavior, refer to the [official server manual](https://support.hytale.com/hc/en-us/articles/45326769420827-Hytale-Server-Manual).
 
 This is an unofficial community project. The image does not contain proprietary game files. See the repository's [license and policy notes](https://github.com/Hybrowse/hytale-server-docker#legal-and-policy-notes).

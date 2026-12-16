@@ -3,9 +3,6 @@
     - name: Ask a question in discussions
       url: https://github.com/Hybrowse/hytale-server-docker/discussions
       about: Please ask questions in discussions.
-    - name: Discuss on Discord
-      url: https://hybrowse.gg/discord
-      about: Alternatively, discuss on our Discord server.
     - name: Report security vulnerability
       url: https://github.com/Hybrowse/hytale-server-docker/security/advisories/new
       about: Please report security vulnerabilities via GitHub Security Advisories.

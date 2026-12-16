@@ -40,11 +40,11 @@ Hybrowse will quote based on business model (provider vs self-operated network),
 
 ## How to request a quote
 
-- **Discord intake:** https://hybrowse.gg/discord
+- To request a quote, contact the maintainers through [info@linefold.studio](mailto:info@linefold.studio). Keep commercial details private.
 
 Hybrowse will request a contact email and continue contracting/invoicing over email.
 
 ## Security and data handling
 
-- Do not share tokens, credentials, or secrets in Discord.
+- Do not share tokens, credentials, or secrets in public discussions.
 - If technical verification is required for support, use redacted logs and file-based secret references.
