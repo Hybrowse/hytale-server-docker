@@ -5,7 +5,7 @@ Markdown==3.11.3
 MarkupSafe==3.0.4
 pathspec==1.1.1
 Pygments==2.21.0
-pymdown-extensions==13.1
+pymdown-extensions==14.0
 PyYAML==6.0.3
 tomli==2.5.0
 zensical==0.1.1
